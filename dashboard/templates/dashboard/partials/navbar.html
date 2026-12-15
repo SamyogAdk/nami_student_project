@@ -1,0 +1,17 @@
+    <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Nami home">
+            <span class="brand-mark" aria-hidden="true">N</span>
+            nami
+        </a>
+
+        <div class="nav-links">
+            <a class="{% if request.path == '/' %}active{% endif %}" href="/" {% if request.path == '/' %}aria-current="page"{% endif %}>Home</a>
+            <a href="/#courses">My courses</a>
+            <a href="/#schedule">Schedule</a>
+            <a class="{% if request.path == '/about/' %}active{% endif %}" href="{% url 'about' %}" {% if request.path == '/about/' %}aria-current="page"{% endif %}>About</a>
+        </div>
+
+        <div class="profile" aria-label="Student profile">
+            <div class="avatar" aria-hidden="true">AM</div>
+        </div>
+    </nav>

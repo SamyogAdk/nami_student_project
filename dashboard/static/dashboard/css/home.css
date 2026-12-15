@@ -95,6 +95,28 @@
             font-weight: 800;
         }
 
+        .footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding: 20px 0 24px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer-brand {
+            color: var(--ink);
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+        }
+
+        .footer p {
+            margin: 0;
+        }
+
         .hero {
             display: grid;
             grid-template-columns: 1.45fr 0.55fr;
@@ -303,6 +325,12 @@
 
             .nav-links {
                 display: none;
+            }
+
+            .footer {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
             }
 
             .hero {
