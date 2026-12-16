@@ -35,5 +35,18 @@
     </article>
 </section>
 
+<section id="courses">
+    <div class="section-heading">
+        <h2>Available Courses</h2>
+    </div>
+    <div class="courses">
+        {% for course in courses %}
+            {% include "dashboard/partials/course_card.html" with course=course %}
+        {% empty %}
+        <p>No courses have been added yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
 <a class="back-link" href="/">Back to dashboard <span aria-hidden="true">&rarr;</span></a>
 {% endblock %}

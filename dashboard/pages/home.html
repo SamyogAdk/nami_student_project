@@ -21,49 +21,47 @@
 <section id="courses">
     <div class="section-heading">
         <h2>Available Courses</h2>
-        <!-- <ul>
-            {% for book in available_books %}
-            <li>{{ book }}</li>
-            {% endfor %}
-        </ul> -->
     </div>
 
     <div class="courses">
-        <article class="course">
-            <div class="course-art" aria-hidden="true">Aa</div>
-            <div class="course-body">
-                <div class="course-meta">
-                    <span>Language</span>
-                    <span>68%</span>
-                </div>
-                <h3>English Essentials</h3>
-                <div class="bar" aria-label="68 percent complete"><span style="width: 68%"></span></div>
-            </div>
-        </article>
+        {% for course in courses %}
+            {% include "dashboard/partials/course_card.html" with course=course %}
+        {% empty %}
+        <p>No courses have been added yet.</p>
+        {% endfor %}
+    </div>
+</section>
 
-        <article class="course">
-            <div class="course-art" aria-hidden="true">fx</div>
-            <div class="course-body">
-                <div class="course-meta">
-                    <span>Mathematics</span>
-                    <span>42%</span>
-                </div>
-                <h3>Algebra Fundamentals</h3>
-                <div class="bar" aria-label="42 percent complete"><span style="width: 42%"></span></div>
-            </div>
-        </article>
+<section id="students">
+    <div class="section-heading">
+        <h2>Students</h2>
+    </div>
 
-        <article class="course">
-            <div class="course-art" aria-hidden="true">01</div>
-            <div class="course-body">
-                <div class="course-meta">
-                    <span>Technology</span>
-                    <span>81%</span>
-                </div>
-                <h3>Computer Science</h3>
-                <div class="bar" aria-label="81 percent complete"><span style="width: 81%"></span></div>
-            </div>
-        </article>
+    <div class="students-table-wrapper">
+        <table class="students-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Address</th>
+                    <th>Course</th>
+                    <th>Joining Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.address|default:"-" }}</td>
+                    <td>{{ student.course }}</td>
+                    <td>{{ student.joining_date|date:"d M Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="empty-students">No students have been added yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
     </div>
 </section>
 {% endblock %}

@@ -251,6 +251,10 @@
             gap: 18px;
         }
 
+        .course-list {
+            display: none;
+        }
+
         .course {
             overflow: hidden;
             border: 1px solid var(--line);
@@ -300,6 +304,13 @@
             font-size: 17px;
         }
 
+        .course-description {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
         .bar {
             height: 5px;
             overflow: hidden;
@@ -312,6 +323,47 @@
             display: block;
             border-radius: 99px;
             background: var(--green);
+        }
+
+        .students-table-wrapper {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: var(--white);
+        }
+
+        .students-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .students-table th,
+        .students-table td {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .students-table th {
+            color: var(--muted);
+            background: #f1f5f2;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .students-table tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .students-table tbody tr:hover {
+            background: #fafbf8;
+        }
+
+        .empty-students {
+            color: var(--muted);
+            text-align: center;
         }
 
         @media (max-width: 760px) {
@@ -352,6 +404,10 @@
             }
 
             .courses {
+                grid-template-columns: 1fr;
+            }
+
+            .course-list {
                 grid-template-columns: 1fr;
             }
         }
