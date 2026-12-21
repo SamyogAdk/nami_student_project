@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Edit {{ course.name }} - Nami{% endblock %}
+
+{% block content %}
+<section class="courses-page">
+    <div class="section-heading courses-page-heading">
+        <div>
+            <p class="eyebrow">Course library</p>
+            <h1>Edit course</h1>
+        </div>
+    </div>
+
+    <div class="course-form-card">
+        <h2>{{ course.name }}</h2>
+        <form method="post" class="course-form course-edit-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+            <div class="form-errors" role="alert">
+                {{ form.non_field_errors }}
+            </div>
+            {% endif %}
+
+            {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}
+                <span class="field-error" role="alert">{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% endfor %}
+
+            <div class="edit-actions">
+                <button type="submit" class="primary-button">Update course</button>
+                <a class="secondary-button" href="{% url 'courses' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,5 +1,15 @@
 <article class="course">
-    <div class="course-art" aria-hidden="true">{{ course.name|first|upper }}</div>
+    <div class="course-art" aria-hidden="true">
+        {% if "computer" in course.name|lower or "python" in course.name|lower or "programming" in course.name|lower %}
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=960&amp;q=80" alt="" loading="lazy" decoding="async">
+        {% elif "science" in course.name|lower or "data" in course.name|lower %}
+        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&amp;fit=crop&amp;w=960&amp;q=80" alt="" loading="lazy" decoding="async">
+        {% elif "english" in course.name|lower or "algebra" in course.name|lower %}
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&amp;fit=crop&amp;w=960&amp;q=80" alt="" loading="lazy" decoding="async">
+        {% else %}
+        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=960&amp;q=80" alt="" loading="lazy" decoding="async">
+        {% endif %}
+    </div>
     <div class="course-body">
         <div class="course-meta">
             <span>Course</span>
@@ -9,6 +19,13 @@
         {% if course.description %}
         <p class="course-description">{{ course.description }}</p>
         {% endif %}
+        <div class="course-actions">
+            <a class="course-action course-action-edit" href="{% url 'course_update' course.pk %}">Edit</a>
+            <form method="post" action="{% url 'course_delete' course.pk %}" onsubmit="return confirm('Delete this course?');">
+                {% csrf_token %}
+                <button type="submit" class="course-action course-action-delete">Delete</button>
+            </form>
+        </div>
     </div>
 </article>
     

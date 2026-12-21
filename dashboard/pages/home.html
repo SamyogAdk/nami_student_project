@@ -3,9 +3,9 @@
 {% block content %}
 <section class="hero">
     <div class="welcome">
-        <p class="eyebrow">Monday, 14 December</p>
-        <h1>Keep growing,<br>{{ user.name }}</h1>
-        <p>You have 3 lessons waiting for you today.</p>
+        <p class="eyebrow">{% now "l, d F" %}</p>
+        <h1>Welcome back, {{ user.name }}</h1>
+        <p>Pick up where you left off and keep your learning moving.</p>
     </div>
 
     <aside class="progress-card" aria-label="Weekly study progress">
@@ -20,7 +20,7 @@
 
 <section id="courses">
     <div class="section-heading">
-        <h2>Available Courses</h2>
+        <h2>Available courses</h2>
     </div>
 
     <div class="courses">
