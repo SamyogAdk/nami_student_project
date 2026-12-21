@@ -15,6 +15,6 @@ class CourseForm(forms.ModelForm):
             "description": forms.Textarea(attrs={
                 "class": "form-control",
                 "placeholder": "Describe what students will learn",
-                "rows": 5,
+                "rows": 1,
             }),
         }

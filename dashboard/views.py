@@ -1,3 +1,5 @@
+import time
+
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import CourseForm
@@ -22,25 +24,30 @@ def about(request):
     courses = Course.objects.all().order_by("name")
     return render(request, "about.html", {"user": user, "courses": courses})
 
-
+# Create/Read (C/R)
 def courses(request):
     if request.method == "POST":
         form = CourseForm(request.POST)
+        time.sleep(1)  # Simulate a delay for demonstration purposes
         if form.is_valid():
             form.save()
             return redirect("courses")
     else:
         form = CourseForm()
 
+    search_query = request.GET.get("q", "").strip()
     all_courses = Course.objects.all().order_by("name")
-    user = {"name": "John Doe", "email": "john.doe@example.com", "showEmail": True}
+    if search_query:
+        all_courses = all_courses.filter(name__icontains=search_query)
+
     return render(request, "courses.html", {
         "form": form,
         "courses": all_courses,
-        "user": user,
+        "search_query": search_query,
     })
 
 
+# Read/Update (R/U)
 def course_update(request, pk):
     course = get_object_or_404(Course, pk=pk)
     if request.method == "POST":
@@ -51,14 +58,12 @@ def course_update(request, pk):
     else:
         form = CourseForm(instance=course)
 
-    user = {"name": "John Doe", "email": "john.doe@example.com", "showEmail": True}
     return render(request, "course_form.html", {
         "form": form,
         "course": course,
-        "user": user,
     })
 
-
+# Delete (D)
 def course_delete(request, pk):
     course = get_object_or_404(Course, pk=pk)
     if request.method == "POST":

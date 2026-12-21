@@ -69,6 +69,26 @@ class CoursesPageTests(TestCase):
         self.assertContains(response, 'name="description"')
         self.assertContains(response, 'Add course')
 
+    def test_courses_page_searches_course_names_case_insensitively(self):
+        Course.objects.create(name="Python Basics", description="Learn Python.")
+        Course.objects.create(name="JavaScript", description="Build web apps.")
+
+        response = self.client.get(reverse("courses"), {"q": "python"})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Python Basics")
+        self.assertNotContains(response, "JavaScript")
+        self.assertContains(response, 'value="python"')
+
+    def test_courses_page_shows_message_when_search_has_no_matches(self):
+        Course.objects.create(name="Python", description="Learn Python.")
+
+        response = self.client.get(reverse("courses"), {"q": "biology"})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'No courses match "biology".')
+        self.assertNotContains(response, "Learn Python.")
+
     def test_courses_page_creates_course(self):
         response = self.client.post(reverse("courses"), {
             "name": "Django",

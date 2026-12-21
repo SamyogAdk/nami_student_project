@@ -523,8 +523,44 @@ main {
     color: var(--green);
 }
 
+.course-search {
+    display: flex;
+    width: 280px;
+    max-width: 48%;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+}
+
+.courses-list-heading {
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.course-search .form-control {
+    min-width: 0;
+    flex: 1;
+}
+
+.course-search-button {
+    min-height: 42px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--green);
+    color: #fff;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0 12px;
+}
+
+.course-search-button:hover {
+    background: var(--green-dark);
+}
+
 .course-form-card {
-    padding: 20px;
+    padding: 16px;
     border: 1px solid var(--line);
     border-radius: 13px;
     background: var(--surface);
@@ -532,7 +568,7 @@ main {
 }
 
 .course-form-card h2 {
-    margin: 0 0 16px;
+    margin: 0 0 10px;
     font-size: 17px;
 }
 
@@ -540,7 +576,7 @@ main {
     display: grid;
     grid-template-columns: 1fr 1.5fr auto;
     align-items: end;
-    gap: 14px;
+    gap: 10px;
 }
 
 .form-group {
@@ -566,6 +602,7 @@ main {
 }
 
 textarea.form-control {
+    height: 42px;
     min-height: 42px;
     resize: vertical;
 }
@@ -672,6 +709,16 @@ textarea.form-control {
 }
 
 @media (max-width: 520px) {
+    .courses-list-heading {
+        align-items: stretch;
+        flex-wrap: wrap;
+    }
+
+    .course-search {
+        width: 100%;
+        max-width: none;
+    }
+
     .hero {
         grid-template-columns: 1fr;
     }
