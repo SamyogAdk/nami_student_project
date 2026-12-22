@@ -16,10 +16,20 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from dashboard.views import about, course_delete, course_update, courses, dashboard
+from dashboard.views import (
+    about,
+    course_delete,
+    course_update,
+    courses,
+    dashboard,
+    login_view,
+    logout_view,
+)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('login/', login_view, name='login'),
+    path('logout/', logout_view, name='logout'),
     path('', dashboard, name='dashboard'),
     path('about/', about, name='about'),
     path('courses/', courses, name='courses'),
