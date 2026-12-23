@@ -1,8 +1,15 @@
 .auth-body {
     min-width: 320px;
+    position: relative;
     background:
         radial-gradient(circle at 15% 20%, rgba(47, 114, 91, 0.08), transparent 28%),
         var(--canvas);
+}
+
+.auth-theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 24px;
 }
 
 .auth-layout {
@@ -73,16 +80,15 @@
 
 .auth-error {
     margin: 0 0 16px;
-    border: 1px solid #e8bbb5;
+    border: 1px solid var(--danger-border);
     border-radius: 8px;
-    background: #fdf2f0;
-    color: #9a493f;
+    background: var(--danger-bg);
+    color: var(--danger);
     padding: 10px 12px;
     font-size: 12px;
 }
 
-.login-button,
-.logout-button {
+.login-button {
     border: 0;
     border-radius: 8px;
     background: var(--green-soft);
@@ -93,11 +99,12 @@
     padding: 8px 10px;
 }
 
-.profile form {
-    margin: 0;
-}
-
 @media (max-width: 760px) {
+    .auth-theme-toggle {
+        top: 12px;
+        right: 16px;
+    }
+
     .auth-layout {
         width: min(100% - 32px, 520px);
         grid-template-columns: 1fr;

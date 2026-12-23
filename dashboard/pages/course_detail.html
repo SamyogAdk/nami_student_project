@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}{{ course.name }} - Nami{% endblock %}
+
+{% block content %}
+<article class="course-detail-page">
+    <p class="eyebrow">Course description</p>
+    <h1>{{ course.name }}</h1>
+    <p class="course-detail-description">{{ course.description|default:"No description available." }}</p>
+    <a class="course-detail-back" href="{% url 'courses' %}">Back to courses</a>
+</article>
+{% endblock %}

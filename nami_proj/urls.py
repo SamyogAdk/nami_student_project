@@ -19,6 +19,7 @@ from django.urls import path
 from dashboard.views import (
     about,
     course_api_detail,
+    course_detail,
     course_delete,
     course_update,
     courses,
@@ -35,6 +36,7 @@ urlpatterns = [
     path('', dashboard, name='dashboard'),
     path('about/', about, name='about'),
     path('courses/', courses, name='courses'),
+    path('courses/<int:pk>/', course_detail, name='course_detail'),
     path('courses/<int:pk>/edit/', course_update, name='course_update'),
     path('courses/<int:pk>/delete/', course_delete, name='course_delete'),
     path('api/courses/', courses_api, name='courses_api'),

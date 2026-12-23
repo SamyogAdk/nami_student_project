@@ -1,4 +1,5 @@
-<article class="course">
+<article class="course course-clickable">
+    <a class="course-link" href="{% url 'course_detail' course.pk %}" aria-label="View course: {{ course.name }}"></a>
     <div class="course-art" aria-hidden="true">
         {% if "computer" in course.name|lower or "python" in course.name|lower or "programming" in course.name|lower %}
         <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=960&amp;q=80" alt="" loading="lazy" decoding="async">
@@ -20,10 +21,18 @@
         <p class="course-description">{{ course.description }}</p>
         {% endif %}
         <div class="course-actions">
-            <a class="course-action course-action-edit" href="{% url 'course_update' course.pk %}">Edit</a>
-            <form method="post" action="{% url 'course_delete' course.pk %}" onsubmit="return confirm('Delete this course?');">
+            <a class="course-action course-action-edit" href="{% url 'course_update' course.pk %}" title="Edit" aria-label="Edit course: {{ course.name }}">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                    <path d="m15 5 4 4M4 20l4.5-1 10.9-10.9a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+                </svg>
+            </a>
+            <form method="post" action="{% url 'course_delete' course.pk %}" data-delete-form data-course-name="{{ course.name }}">
                 {% csrf_token %}
-                <button type="submit" class="course-action course-action-delete">Delete</button>
+                <button type="submit" class="course-action course-action-delete" title="Delete" aria-label="Delete course: {{ course.name }}">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                        <path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+                    </svg>
+                </button>
             </form>
         </div>
     </div>

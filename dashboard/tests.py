@@ -261,3 +261,84 @@ class CoursesApiCsrfTests(TestCase):
 
         self.assertEqual(response.status_code, 403)
         self.assertFalse(Course.objects.exists())
+
+
+class DarkModeToggleTests(TestCase):
+    def test_login_page_has_dark_mode_toggle(self):
+        response = self.client.get(reverse("login"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'data-theme-toggle')
+        self.assertContains(response, 'role="switch"')
+        self.assertContains(response, "theme-icon-sun")
+        self.assertContains(response, "theme-icon-moon")
+        self.assertContains(response, "dashboard/js/theme.js")
+
+    def test_dashboard_has_dark_mode_toggle(self):
+        user = get_user_model().objects.create_user(
+            username="theme-user",
+            password="test-password",
+        )
+        self.client.force_login(user)
+
+        response = self.client.get(reverse("dashboard"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'data-theme-toggle')
+        self.assertContains(response, 'class="logout-button" aria-label="Log out"')
+        self.assertContains(response, '<svg viewBox="0 0 24 24"')
+
+
+class CourseSearchButtonTests(TestCase):
+    def test_search_button_uses_accessible_magnifying_glass_icon(self):
+        user = get_user_model().objects.create_user(
+            username="search-user",
+            password="test-password",
+        )
+        self.client.force_login(user)
+
+        response = self.client.get(reverse("courses"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'aria-label="Search courses"')
+        self.assertContains(response, '<svg viewBox="0 0 24 24"')
+
+
+class CourseDetailPageTests(TestCase):
+    def setUp(self):
+        user = get_user_model().objects.create_user(
+            username="course-detail-user",
+            password="test-password",
+        )
+        self.client.force_login(user)
+
+    def test_course_detail_page_displays_description(self):
+        course = Course.objects.create(
+            name="Django Fundamentals",
+            description="Learn Django and REST.",
+        )
+
+        response = self.client.get(reverse("course_detail", args=[course.pk]))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "course_detail.html")
+        self.assertContains(response, "Django Fundamentals")
+        self.assertContains(response, "Learn Django and REST.")
+
+    def test_course_card_links_to_detail_page(self):
+        course = Course.objects.create(name="Python", description="Learn Python.")
+
+        response = self.client.get(reverse("courses"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(
+            response,
+            f'href="{reverse("course_detail", args=[course.pk])}"',
+        )
+        self.assertContains(response, 'title="Edit"')
+        self.assertContains(response, 'title="Delete"')
+        self.assertContains(response, f'aria-label="Edit course: {course.name}"')
+        self.assertContains(response, f'aria-label="Delete course: {course.name}"')
+        self.assertContains(response, 'data-delete-form')
+        self.assertContains(response, 'data-delete-dialog')
+        self.assertNotContains(response, 'onsubmit="return confirm(')

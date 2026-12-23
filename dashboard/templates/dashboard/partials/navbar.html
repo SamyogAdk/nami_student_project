@@ -11,13 +11,33 @@
             <a class="{% if request.path == '/about/' %}active{% endif %}" href="{% url 'about' %}" {% if request.path == '/about/' %}aria-current="page"{% endif %}>About</a>
         </div>
 
+        <button class="theme-toggle" type="button" role="switch" data-theme-toggle aria-label="Switch to dark mode" aria-checked="false">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.8"></circle>
+                <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2.5 12h2m15 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+            </svg>
+            <span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"></span></span>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+            </svg>
+        </button>
+
         {% if request.user.is_authenticated %}
         <div class="profile" aria-label="Student profile">
-            <div class="avatar" aria-hidden="true">{{ request.user.username|first|upper }}</div>
+            <div class="avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                    <circle cx="12" cy="8" r="3.25" stroke="currentColor" stroke-width="1.8"></circle>
+                    <path d="M5.5 20c.7-3.3 3.2-5 6.5-5s5.8 1.7 6.5 5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+                </svg>
+            </div>
             <span>{{ request.user.get_full_name|default:request.user.username }}</span>
             <form method="post" action="{% url 'logout' %}">
                 {% csrf_token %}
-                <button type="submit" class="logout-button">Logout</button>
+                <button type="submit" class="logout-button" aria-label="Log out" title="Log out">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5m5 5H9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+                    </svg>
+                </button>
             </form>
         </div>
         {% else %}

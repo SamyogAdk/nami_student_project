@@ -43,7 +43,12 @@
         <h2>Available courses</h2>
         <form method="get" action="{% url 'courses' %}" class="course-search">
             <input id="course-search" class="form-control" type="search" name="q" value="{{ search_query }}" aria-label="Search courses by name" placeholder="Search courses" autocomplete="off">
-            <button type="submit" class="course-search-button">Search</button>
+            <button type="submit" class="course-search-button" aria-label="Search courses">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                    <circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.8"></circle>
+                    <path d="m15.5 15.5 4 4" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+                </svg>
+            </button>
         </form>
     </div>
     <div class="courses">

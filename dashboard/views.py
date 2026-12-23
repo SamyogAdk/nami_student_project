@@ -170,6 +170,13 @@ def about(request):
     courses = Course.objects.all().order_by("name")
     return render(request, "about.html", {"user": user, "courses": courses})
 
+
+@login_required
+def course_detail(request, pk):
+    course = get_object_or_404(Course, pk=pk)
+    return render(request, "course_detail.html", {"course": course})
+
+
 # Create/Read (C/R)
 @login_required
 def courses(request):

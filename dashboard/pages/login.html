@@ -5,10 +5,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Nami</title>
+    <script>
+        try {
+            if (localStorage.getItem("nami-theme") === "dark") {
+                document.documentElement.dataset.theme = "dark";
+            }
+        } catch (error) {
+            console.warn("Could not load the saved theme preference.", error);
+        }
+    </script>
     <link rel="stylesheet" href="{% static 'dashboard/css/home.css' %}">
     <link rel="stylesheet" href="{% static 'dashboard/css/auth.css' %}">
+    <script src="{% static 'dashboard/js/theme.js' %}" defer></script>
 </head>
 <body class="auth-body">
+    <button class="theme-toggle auth-theme-toggle" type="button" role="switch" data-theme-toggle aria-label="Switch to dark mode" aria-checked="false">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2.5 12h2m15 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+        </svg>
+        <span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"></span></span>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+        </svg>
+    </button>
     <main class="auth-layout">
         <section class="auth-intro" aria-label="Nami learning">
             <a class="brand auth-brand" href="{% url 'login' %}">

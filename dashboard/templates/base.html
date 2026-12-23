@@ -6,7 +6,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Nami - Student Learning{% endblock %}</title>
+    <script>
+        try {
+            if (localStorage.getItem("nami-theme") === "dark") {
+                document.documentElement.dataset.theme = "dark";
+            }
+        } catch (error) {
+            console.warn("Could not load the saved theme preference.", error);
+        }
+    </script>
     <link rel="stylesheet" href="{% static 'dashboard/css/home.css' %}">
+    <script src="{% static 'dashboard/js/theme.js' %}" defer></script>
+    <script src="{% static 'dashboard/js/delete-confirmation.js' %}" defer></script>
     {% block page_styles %}{% endblock %}
 </head>
 
@@ -17,6 +28,17 @@
         <main>
             {% block content %}{% endblock %}
         </main>
+
+        <dialog class="delete-confirm-dialog" data-delete-dialog aria-labelledby="delete-course-title" aria-describedby="delete-course-message">
+            <h2 id="delete-course-title">Delete course?</h2>
+            <p id="delete-course-message">
+                Are you sure you want to delete <strong data-delete-course-name></strong>? This cannot be undone.
+            </p>
+            <div class="delete-confirm-actions">
+                <button class="delete-confirm-cancel" type="button" data-delete-cancel>Cancel</button>
+                <button class="delete-confirm-submit" type="button" data-delete-confirm>Delete course</button>
+            </div>
+        </dialog>
 
         {% include 'dashboard/partials/footer.html' %}
     </div>

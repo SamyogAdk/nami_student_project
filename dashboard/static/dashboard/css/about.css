@@ -7,7 +7,7 @@
     border: 1px solid #28644e;
     border-radius: 16px;
     background: linear-gradient(115deg, #28664f 0%, #347b60 100%);
-    color: var(--white);
+    color: #fff;
 }
 
 .about-hero::after {
@@ -52,7 +52,7 @@
     padding: 18px;
     border: 1px solid var(--line);
     border-radius: 13px;
-    background: var(--white);
+    background: var(--surface);
     box-shadow: var(--shadow);
 }
 
