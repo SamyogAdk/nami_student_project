@@ -18,9 +18,11 @@ from django.contrib import admin
 from django.urls import path
 from dashboard.views import (
     about,
+    course_api_detail,
     course_delete,
     course_update,
     courses,
+    courses_api,
     dashboard,
     login_view,
     logout_view,
@@ -35,4 +37,6 @@ urlpatterns = [
     path('courses/', courses, name='courses'),
     path('courses/<int:pk>/edit/', course_update, name='course_update'),
     path('courses/<int:pk>/delete/', course_delete, name='course_delete'),
+    path('api/courses/', courses_api, name='courses_api'),
+    path('api/courses/<int:pk>/', course_api_detail, name='course_api_detail'),
 ]
